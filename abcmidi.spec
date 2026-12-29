@@ -1,18 +1,18 @@
 Summary:	Tool for processing ABC music notation files
 Name:		abcmidi
-Version:	2026.10.09
+Version:	2026.11.20
 Release:	1
 License:	GPLv2+
 Group:		Sound
 Url:		https://ifdo.ca/~seymour/runabc/top.html
-# See also: https://sourceforge.net/projects/abcmidi/files/abcMIDI-%%{version}.zip
-Source0:	https://github.com/sshlien/abcmidi/archive/refs/tags/%{version}/%{name}-%{version}.tar.gz
+# Upstream zip is https://sourceforge.net/projects/abcmidi/files/abcMIDI-%%{version}.zip
+# and unpacks as abcmidi/. The stored tarball renames that directory to %%{name}-%%{version}.
+Source0:	%{name}-%{version}.tar.gz
 # Avoid automatic install of docs: we take them with our %%doc macro
 Patch0:		abcmidi-2025.06.27-dont-install-docs.patch
 BuildSystem:	autotools
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	slibtool
 
 %description
 The abcMIDI package contains four programs:
